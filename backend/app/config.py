@@ -1,3 +1,4 @@
+
 import os
 from pathlib import Path
 from dotenv import load_dotenv
@@ -11,10 +12,16 @@ class Settings:
 
     APP_NAME: str = "EduMind AI API"
     APP_VERSION: str = "1.0.0"
-    DATABASE_URL: str = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'edumind.db'}")
+    DATABASE_URL: str = os.getenv(
+        "DATABASE_URL", f"sqlite:///{BASE_DIR / 'edumind.db'}"
+    )
+
     CORS_ORIGINS: list[str] = [
         origin.strip()
-        for origin in os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+        for origin in os.getenv(
+            "CORS_ORIGINS",
+            "http://localhost:5173,http://127.0.0.1:5173,https://edu-mind-ai-orpin.vercel.app"
+        ).split(",")
         if origin.strip()
     ]
 
